@@ -2,6 +2,12 @@
 
 A local Python execution sandbox for **Sandboxing 101: Building a Sandbox for AI Agents**. Send Python source to `POST /execute`. The service runs it in a fresh Docker container with a fixed policy and returns the output, exit status, and timeout information. The walkthrough follows an agent that totals a small CSV.
 
+## Part 3 · Credential brokering
+
+Part 3 lets sandboxed Python read from a mock transactions API through a broker. The upstream API key stays in trusted services, and the workload receives a short-lived bearer token scoped to its own transactions. Thirteen local experiments cover credential visibility, authorization, token expiry, and Docker network reachability.
+
+[Implementation and quick start](part3/README.md) · [Broker source](part3/services.py) · [Experiment results](part3/RESULTS.md) · [Threat model](part3/SECURITY.md)
+
 ## Quick start
 
 Use Python 3.11 or newer on the host and a reachable Linux Docker Engine with cgroups and seccomp support. The local setup was verified on Apple Silicon with Colima and Docker Engine `29.5.2`.

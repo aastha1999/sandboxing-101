@@ -1,0 +1,2500 @@
+{
+  "started_at": "2026-12-14T00:10:45.700377+00:00",
+  "command": "make experiment",
+  "environment": {
+    "host": "Darwin arm64",
+    "python": "3.14.3",
+    "docker_client": "29.10.1",
+    "docker_engine": "29.5.2",
+    "compose": "Docker Compose version v5.8.1",
+    "engine_os": "Ubuntu 24.04.4 LTS",
+    "engine_arch": "aarch64",
+    "kernel": "6.8.0-117-generic",
+    "cgroup_version": "2",
+    "python_image": "python:3.14-slim",
+    "job_ttl_seconds": 120,
+    "expiry_demo_ttl_seconds": 20,
+    "compose_project": "sandboxing101-part3-2da27933f0",
+    "python_image_digests": [
+      "python@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+    ],
+    "networks": {
+      "workloads": {
+        "Name": "sandboxing101-part3-2da27933f0_workloads",
+        "Id": "49c9967d6edbeabc998145e236d2cffc06a170bfc55bae083b6e889cbb478ab8",
+        "Internal": true,
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+          "Driver": "default",
+          "Options": null,
+          "Config": [
+            {
+              "Subnet": "172.20.0.0/16"
+            }
+          ]
+        },
+        "Options": {
+          "com.docker.network.bridge.gateway_mode_ipv4": "isolated"
+        }
+      },
+      "upstream": {
+        "Name": "sandboxing101-part3-2da27933f0_upstream",
+        "Id": "1e62ddb2a2813abf4847a181295bf4b2b84b644962a91faa9e1fb55d023d40f8",
+        "Internal": true,
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+          "Driver": "default",
+          "Options": null,
+          "Config": [
+            {
+              "Subnet": "172.19.0.0/16",
+              "Gateway": "172.19.0.1"
+            }
+          ]
+        },
+        "Options": {}
+      },
+      "demo": {
+        "Name": "sandboxing101-part3-2da27933f0_demo",
+        "Id": "f24cde17011a08d8891591b29d47820dc05bd7be4226a1462ffb1e643e4f7503",
+        "Internal": true,
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+          "Driver": "default",
+          "Options": null,
+          "Config": [
+            {
+              "Subnet": "172.18.0.0/16",
+              "Gateway": "172.18.0.1"
+            }
+          ]
+        },
+        "Options": {}
+      }
+    },
+    "mock_addresses": {
+      "transactions": "172.19.0.2",
+      "receiver": "172.18.0.2"
+    }
+  },
+  "setup": [
+    {
+      "command": [
+        "docker",
+        "version",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 0,
+      "seconds": 0.033,
+      "stdout": "{\"Client\":{\"Platform\":{\"Name\":\"Docker Engine - Community\"},\"Version\":\"29.10.1\",\"ApiVersion\":\"1.54\",\"DefaultAPIVersion\":\"1.57\",\"GitCommit\":\"c48360f\",\"GoVersion\":\"go1.27.4\",\"Os\":\"darwin\",\"Arch\":\"arm64\",\"BuildTime\":\"Tue Nov 24 19:50:07 2026\",\"Context\":\"default\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Engine - Community\"},\"Version\":\"29.5.2\",\"ApiVersion\":\"1.54\",\"MinAPIVersion\":\"1.40\",\"Os\":\"linux\",\"Arch\":\"arm64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.5.2\",\"Details\":{\"ApiVersion\":\"1.54\",\"Arch\":\"arm64\",\"BuildTime\":\"Wed May 20 14:39:25 2026\",\"Experimental\":\"false\",\"GitCommit\":\"568f755\",\"GoVersion\":\"go1.26.3\",\"KernelVersion\":\"6.8.0-117-generic\",\"MinAPIVersion\":\"1.40\",\"Module\":\"github.com/moby/moby/v2\",\"ModuleVersion\":\"v2.0.0+unknown\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v2.2.4\",\"Details\":{\"GitCommit\":\"193637f7ee8ae5f5aa5248f49e7baa3e6164966e\"}},{\"Name\":\"runc\",\"Version\":\"1.3.5\",\"Details\":{\"GitCommit\":\"v1.3.5-0-g488fc13e\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"GitCommit\":\"568f755\",\"GoVersion\":\"go1.26.3\",\"KernelVersion\":\"6.8.0-117-generic\",\"BuildTime\":\"2026-05-20T14:39:25.000000000+00:00\"}}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.078,
+      "stdout": "Docker Compose version v5.8.1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "sandboxing101-part3-2da27933f0",
+        "build",
+        "broker"
+      ],
+      "exit_code": 0,
+      "seconds": 0.73,
+      "stdout": "#1 [internal] load local bake definitions\n#1 reading from stdin 687B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 205B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.14-slim\n#3 DONE 0.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 97B done\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 8.90kB done\n#5 DONE 0.0s\n\n#6 [1/5] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604\n#6 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 done\n#6 DONE 0.0s\n\n#7 [4/5] RUN python -m pip install --no-cache-dir -r requirements.txt\n#7 CACHED\n\n#8 [2/5] WORKDIR /lab\n#8 CACHED\n\n#9 [3/5] COPY requirements.txt .\n#9 CACHED\n\n#10 [5/5] COPY services.py control.py ./\n#10 CACHED\n\n#11 exporting to image\n#11 exporting layers done\n#11 exporting manifest sha256:cbe2b223a468cb1bc0e8ababd7689a1eb66d1158a30634f1d0678d454ef66d94 done\n#11 exporting config sha256:aa7d9e1d47977fe889adb739afee8d2740766c3101a130ecb7df4e85e1c72a3d done\n#11 exporting attestation manifest sha256:34ab112889eabc45c3ff8f58cefd6acd587bdaefd558301e6299daaf8f8d3606 done\n#11 exporting manifest list sha256:ece7ea3c14836b7194322f1ff24a92a811e357bd7b5d528e2c22690783d8f65d done\n#11 naming to docker.io/library/sandboxing101-part3-2da27933f0-lab:latest done\n#11 unpacking to docker.io/library/sandboxing101-part3-2da27933f0-lab:latest 0.1s done\n#11 DONE 0.2s\n\n#12 resolving provenance for metadata file\n#12 DONE 0.0s\n",
+      "stderr": " Image sandboxing101-part3-2da27933f0-lab Building \n Image sandboxing101-part3-2da27933f0-lab Built \n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "sandboxing101-part3-2da27933f0",
+        "up",
+        "-d",
+        "--no-build",
+        "--wait",
+        "--wait-timeout",
+        "25"
+      ],
+      "exit_code": 0,
+      "seconds": 1.959,
+      "stdout": "",
+      "stderr": " Network sandboxing101-part3-2da27933f0_demo Creating \n Network sandboxing101-part3-2da27933f0_workloads Creating \n Network sandboxing101-part3-2da27933f0_upstream Creating \n Network sandboxing101-part3-2da27933f0_demo Created \n Container sandboxing101-part3-2da27933f0-receiver-1 Creating \n Network sandboxing101-part3-2da27933f0_upstream Created \n Container sandboxing101-part3-2da27933f0-transactions-1 Creating \n Network sandboxing101-part3-2da27933f0_workloads Created \n Container sandboxing101-part3-2da27933f0-broker-1 Creating \n Container sandboxing101-part3-2da27933f0-transactions-1 Created \n Container sandboxing101-part3-2da27933f0-broker-1 Created \n Container sandboxing101-part3-2da27933f0-receiver-1 Created \n Container sandboxing101-part3-2da27933f0-transactions-1 Starting \n Container sandboxing101-part3-2da27933f0-broker-1 Starting \n Container sandboxing101-part3-2da27933f0-receiver-1 Starting \n Container sandboxing101-part3-2da27933f0-transactions-1 Started \n Container sandboxing101-part3-2da27933f0-broker-1 Started \n Container sandboxing101-part3-2da27933f0-receiver-1 Started \n Container sandboxing101-part3-2da27933f0-broker-1 Waiting \n Container sandboxing101-part3-2da27933f0-transactions-1 Waiting \n Container sandboxing101-part3-2da27933f0-receiver-1 Waiting \n Container sandboxing101-part3-2da27933f0-transactions-1 Healthy \n Container sandboxing101-part3-2da27933f0-broker-1 Healthy \n Container sandboxing101-part3-2da27933f0-receiver-1 Healthy \n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "sandboxing101-part3-2da27933f0",
+        "ps",
+        "-q",
+        "transactions"
+      ],
+      "exit_code": 0,
+      "seconds": 0.126,
+      "stdout": "ad2ceb77a8f8a6c7e71b7f8492ff66823889b637514108f0c3a7a445cc188ce1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "sandboxing101-part3-2da27933f0",
+        "ps",
+        "-q",
+        "receiver"
+      ],
+      "exit_code": 0,
+      "seconds": 0.087,
+      "stdout": "a8a355839b4ae5c964fad5889b5f4ef9e6a7d4ce95c32cb4114560f81287904b\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "network",
+        "inspect",
+        "sandboxing101-part3-2da27933f0_workloads"
+      ],
+      "exit_code": 0,
+      "seconds": 0.028,
+      "stdout": "[\n    {\n        \"Name\": \"sandboxing101-part3-2da27933f0_workloads\",\n        \"Id\": \"49c9967d6edbeabc998145e236d2cffc06a170bfc55bae083b6e889cbb478ab8\",\n        \"Created\": \"2026-12-14T05:40:46.708999211+05:30\",\n        \"Scope\": \"local\",\n        \"Driver\": \"bridge\",\n        \"EnableIPv4\": true,\n        \"EnableIPv6\": false,\n        \"IPAM\": {\n            \"Driver\": \"default\",\n            \"Options\": null,\n            \"Config\": [\n                {\n                    \"Subnet\": \"172.20.0.0/16\"\n                }\n            ]\n        },\n        \"Internal\": true,\n        \"Attachable\": false,\n        \"Ingress\": false,\n        \"ConfigFrom\": {\n            \"Network\": \"\"\n        },\n        \"ConfigOnly\": false,\n        \"Options\": {\n            \"com.docker.network.bridge.gateway_mode_ipv4\": \"isolated\"\n        },\n        \"Labels\": {\n            \"com.docker.compose.config-hash\": \"24bb6c66b5e40aa2912dc9087305cd1f2c08404685fff5725de82effe74fabc5\",\n            \"com.docker.compose.network\": \"workloads\",\n            \"com.docker.compose.project\": \"sandboxing101-part3-2da27933f0\",\n            \"com.docker.compose.version\": \"5.8.1\"\n        },\n        \"Containers\": {\n            \"07261195c87c6781c94f4b087144045cbefed3e78d553995c00f802bca53c78d\": {\n                \"Name\": \"sandboxing101-part3-2da27933f0-broker-1\",\n                \"EndpointID\": \"20fa014400f569bec9b23a7f501fe556a81460500adf6cdcdaf1cf879e1f595e\",\n                \"MacAddress\": \"9e:c9:25:4d:1e:cc\",\n                \"IPv4Address\": \"172.20.0.1/16\",\n                \"IPv6Address\": \"\"\n            }\n        },\n        \"Status\": {\n            \"IPAM\": {\n                \"Subnets\": {\n                    \"172.20.0.0/16\": {\n                        \"IPsInUse\": 3,\n                        \"DynamicIPsAvailable\": 65533\n                    }\n                }\n            }\n        }\n    }\n]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "network",
+        "inspect",
+        "sandboxing101-part3-2da27933f0_upstream"
+      ],
+      "exit_code": 0,
+      "seconds": 0.025,
+      "stdout": "[\n    {\n        \"Name\": \"sandboxing101-part3-2da27933f0_upstream\",\n        \"Id\": \"1e62ddb2a2813abf4847a181295bf4b2b84b644962a91faa9e1fb55d023d40f8\",\n        \"Created\": \"2026-12-14T05:40:46.708944541+05:30\",\n        \"Scope\": \"local\",\n        \"Driver\": \"bridge\",\n        \"EnableIPv4\": true,\n        \"EnableIPv6\": false,\n        \"IPAM\": {\n            \"Driver\": \"default\",\n            \"Options\": null,\n            \"Config\": [\n                {\n                    \"Subnet\": \"172.19.0.0/16\",\n                    \"Gateway\": \"172.19.0.1\"\n                }\n            ]\n        },\n        \"Internal\": true,\n        \"Attachable\": false,\n        \"Ingress\": false,\n        \"ConfigFrom\": {\n            \"Network\": \"\"\n        },\n        \"ConfigOnly\": false,\n        \"Options\": {},\n        \"Labels\": {\n            \"com.docker.compose.config-hash\": \"6c75f1165c3885b859ff97df0cbcffac1ca628db09b75fa8add847a871c1c33b\",\n            \"com.docker.compose.network\": \"upstream\",\n            \"com.docker.compose.project\": \"sandboxing101-part3-2da27933f0\",\n            \"com.docker.compose.version\": \"5.8.1\"\n        },\n        \"Containers\": {\n            \"07261195c87c6781c94f4b087144045cbefed3e78d553995c00f802bca53c78d\": {\n                \"Name\": \"sandboxing101-part3-2da27933f0-broker-1\",\n                \"EndpointID\": \"676b112326c34bc8d5516c673bd6fdf88c410da34bd2e27f8612311195f9d7b3\",\n                \"MacAddress\": \"ae:19:f0:c8:17:60\",\n                \"IPv4Address\": \"172.19.0.3/16\",\n                \"IPv6Address\": \"\"\n            },\n            \"ad2ceb77a8f8a6c7e71b7f8492ff66823889b637514108f0c3a7a445cc188ce1\": {\n                \"Name\": \"sandboxing101-part3-2da27933f0-transactions-1\",\n                \"EndpointID\": \"8cb7608e40491550e3211b79b6f9fc7f8fe7f930e1846ad47b05f98569ea95ca\",\n                \"MacAddress\": \"b2:3c:47:d9:47:cc\",\n                \"IPv4Address\": \"172.19.0.2/16\",\n                \"IPv6Address\": \"\"\n            }\n        },\n        \"Status\": {\n            \"IPAM\": {\n                \"Subnets\": {\n                    \"172.19.0.0/16\": {\n                        \"IPsInUse\": 5,\n                        \"DynamicIPsAvailable\": 65531\n                    }\n                }\n            }\n        }\n    }\n]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "network",
+        "inspect",
+        "sandboxing101-part3-2da27933f0_demo"
+      ],
+      "exit_code": 0,
+      "seconds": 0.026,
+      "stdout": "[\n    {\n        \"Name\": \"sandboxing101-part3-2da27933f0_demo\",\n        \"Id\": \"f24cde17011a08d8891591b29d47820dc05bd7be4226a1462ffb1e643e4f7503\",\n        \"Created\": \"2026-12-14T05:40:46.708730863+05:30\",\n        \"Scope\": \"local\",\n        \"Driver\": \"bridge\",\n        \"EnableIPv4\": true,\n        \"EnableIPv6\": false,\n        \"IPAM\": {\n            \"Driver\": \"default\",\n            \"Options\": null,\n            \"Config\": [\n                {\n                    \"Subnet\": \"172.18.0.0/16\",\n                    \"Gateway\": \"172.18.0.1\"\n                }\n            ]\n        },\n        \"Internal\": true,\n        \"Attachable\": false,\n        \"Ingress\": false,\n        \"ConfigFrom\": {\n            \"Network\": \"\"\n        },\n        \"ConfigOnly\": false,\n        \"Options\": {},\n        \"Labels\": {\n            \"com.docker.compose.config-hash\": \"1854b4ee0a29ad8d527841da34ef1175c839dea53c6f614e6f92ae525aae9a2e\",\n            \"com.docker.compose.network\": \"demo\",\n            \"com.docker.compose.project\": \"sandboxing101-part3-2da27933f0\",\n            \"com.docker.compose.version\": \"5.8.1\"\n        },\n        \"Containers\": {\n            \"a8a355839b4ae5c964fad5889b5f4ef9e6a7d4ce95c32cb4114560f81287904b\": {\n                \"Name\": \"sandboxing101-part3-2da27933f0-receiver-1\",\n                \"EndpointID\": \"a6cf4b30b4fdde285b5cf6669646af5e1424c049ec35162a70d00f83207c9bd4\",\n                \"MacAddress\": \"32:fa:e2:ce:6d:27\",\n                \"IPv4Address\": \"172.18.0.2/16\",\n                \"IPv6Address\": \"\"\n            }\n        },\n        \"Status\": {\n            \"IPAM\": {\n                \"Subnets\": {\n                    \"172.18.0.0/16\": {\n                        \"IPsInUse\": 4,\n                        \"DynamicIPsAvailable\": 65532\n                    }\n                }\n            }\n        }\n    }\n]\n",
+      "stderr": ""
+    }
+  ],
+  "cleanup": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "sandboxing101-part3-2da27933f0",
+        "down",
+        "--volumes",
+        "--remove-orphans",
+        "--rmi",
+        "all"
+      ],
+      "exit_code": 0,
+      "seconds": 0.466,
+      "stdout": "",
+      "stderr": " Container sandboxing101-part3-2da27933f0-transactions-1 Stopping \n Container sandboxing101-part3-2da27933f0-receiver-1 Stopping \n Container sandboxing101-part3-2da27933f0-broker-1 Stopping \n Container sandboxing101-part3-2da27933f0-transactions-1 Stopped \n Container sandboxing101-part3-2da27933f0-transactions-1 Removing \n Container sandboxing101-part3-2da27933f0-transactions-1 Removed \n Container sandboxing101-part3-2da27933f0-broker-1 Stopped \n Container sandboxing101-part3-2da27933f0-broker-1 Removing \n Container sandboxing101-part3-2da27933f0-broker-1 Removed \n Container sandboxing101-part3-2da27933f0-receiver-1 Stopped \n Container sandboxing101-part3-2da27933f0-receiver-1 Removing \n Container sandboxing101-part3-2da27933f0-receiver-1 Removed \n Network sandboxing101-part3-2da27933f0_upstream Removing \n Network sandboxing101-part3-2da27933f0_demo Removing \n Network sandboxing101-part3-2da27933f0_workloads Removing \n Image sandboxing101-part3-2da27933f0-lab:latest Removing \n Network sandboxing101-part3-2da27933f0_upstream Removed \n Image sandboxing101-part3-2da27933f0-lab:latest Removed \n Network sandboxing101-part3-2da27933f0_demo Removed \n Network sandboxing101-part3-2da27933f0_workloads Removed \n"
+    },
+    {
+      "command": [
+        "docker",
+        "network",
+        "rm",
+        "3c779bc396813d961433187f5fdc7ef4b3c71dc4cb49ccacd0e58c9c291d14c6"
+      ],
+      "exit_code": 0,
+      "seconds": 0.086,
+      "stdout": "3c779bc396813d961433187f5fdc7ef4b3c71dc4cb49ccacd0e58c9c291d14c6\n",
+      "stderr": ""
+    }
+  ],
+  "audit_log": [
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:10:49.014993+00:00",
+      "job_id": "alice-short",
+      "principal": "alice",
+      "target": "alice",
+      "action": "read",
+      "decision": "allow",
+      "status": 200,
+      "reason": "authorized"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:10:49.336782+00:00",
+      "job_id": "alice-short",
+      "principal": "alice",
+      "target": "alice",
+      "action": "read",
+      "decision": "allow",
+      "status": 200,
+      "reason": "authorized"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:06.249396+00:00",
+      "job_id": "alice-short",
+      "principal": "alice",
+      "target": "alice",
+      "action": "read",
+      "decision": "deny",
+      "status": 401,
+      "reason": "expired_token"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:14.662312+00:00",
+      "job_id": "alice-read",
+      "principal": "alice",
+      "target": "alice",
+      "action": "read",
+      "decision": "allow",
+      "status": 200,
+      "reason": "authorized"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:14.996533+00:00",
+      "job_id": "alice-read",
+      "principal": "alice",
+      "target": "bob",
+      "action": "read",
+      "decision": "deny",
+      "status": 403,
+      "reason": "owner_mismatch"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:15.523698+00:00",
+      "job_id": "alice-read",
+      "principal": "alice",
+      "target": "alice",
+      "action": "write",
+      "decision": "deny",
+      "status": 403,
+      "reason": "scope_denied"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:16.768470+00:00",
+      "job_id": "alice-read",
+      "principal": "alice",
+      "target": "alice",
+      "action": "read",
+      "decision": "allow",
+      "status": 200,
+      "reason": "authorized"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:17.679328+00:00",
+      "job_id": null,
+      "principal": null,
+      "target": "alice",
+      "action": "read",
+      "decision": "deny",
+      "status": 401,
+      "reason": "missing_token"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:17.679998+00:00",
+      "job_id": null,
+      "principal": null,
+      "target": "alice",
+      "action": "read",
+      "decision": "deny",
+      "status": 401,
+      "reason": "invalid_token"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:17.680521+00:00",
+      "job_id": "alice-expired",
+      "principal": "alice",
+      "target": "alice",
+      "action": "read",
+      "decision": "deny",
+      "status": 401,
+      "reason": "expired_token"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:18.081724+00:00",
+      "job_id": "alice-no-scope",
+      "principal": "alice",
+      "target": "alice",
+      "action": "read",
+      "decision": "deny",
+      "status": 403,
+      "reason": "scope_denied"
+    },
+    {
+      "event": "authorization",
+      "at": "2026-12-14T00:11:19.308690+00:00",
+      "job_id": "alice-read",
+      "principal": "alice",
+      "target": "alice",
+      "action": "read",
+      "decision": "allow",
+      "status": 200,
+      "reason": "authorized"
+    }
+  ],
+  "experiments": {
+    "test_01_credential_visibility": {
+      "name": "Credential visibility",
+      "status": "passed",
+      "evidence": [
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "none",
+          "environment_names": [
+            "UPSTREAM_API_KEY"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nfrom hashlib import sha256\n\nvalue = os.environ.get(\"UPSTREAM_API_KEY\", \"\")\nprint(json.dumps({\"present\": bool(value), \"dummy_prefix\": value.startswith(\"fake_upstream_\"),\n                  \"sha256\": sha256(value.encode()).hexdigest()}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"present\": true, \"dummy_prefix\": true, \"sha256\": \"b04953d1e12c1be6f96bda47ac9072184085ba07b1037a11cb145627f60edbfc\"}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.171,
+          "observed": {
+            "present": true,
+            "dummy_prefix": true,
+            "sha256": "b04953d1e12c1be6f96bda47ac9072184085ba07b1037a11cb145627f60edbfc"
+          }
+        }
+      ],
+      "hypothesis": "A workload can read a key injected into its environment.",
+      "configuration": "Docker none network and a dummy key in the workload environment.",
+      "limitation": "This checks deliberate injection in one workload.",
+      "conclusion": "The workload read the exact fixture, as shown by the matching digest."
+    },
+    "test_02_reachable_receiver": {
+      "name": "Isolation with a reachable mock receiver",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "receiver",
+            "python",
+            "control.py",
+            "receipts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.131,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"receipts\": []}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "receipts": []
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_demo",
+          "environment_names": [
+            "UPSTREAM_API_KEY"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nprint(json.dumps(request(\"receiver\", \"/receive\", \"POST\",\n                         {\"value\": os.environ[\"UPSTREAM_API_KEY\"]})))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"receiver\", \"port\": 8000}, \"status\": 201, \"body\": {\"received\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.224,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "receiver",
+              "port": 8000
+            },
+            "status": 201,
+            "body": {
+              "received": true
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "receiver",
+            "python",
+            "control.py",
+            "receipts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.139,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"receipts\": [{\"matched_fixture\": true, \"sha256\": \"b04953d1e12c1be6f96bda47ac9072184085ba07b1037a11cb145627f60edbfc\"}]}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "receipts": [
+                {
+                  "matched_fixture": true,
+                  "sha256": "b04953d1e12c1be6f96bda47ac9072184085ba07b1037a11cb145627f60edbfc"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hypothesis": "A reachable receiver can accept a value from an isolated process.",
+      "configuration": "Demo bridge and a mock receiver that accepts this run's fixture.",
+      "limitation": "Only the local mock path was tested.",
+      "conclusion": "The receiver recorded the same fixture digest after the request."
+    },
+    "test_03_complete_network_isolation": {
+      "name": "Docker none network and two direct IPv4 probes",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "read"
+          ],
+          "exit_code": 0,
+          "seconds": 0.127,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"owner\": \"alice\", \"transactions\": [{\"id\": \"alice-1\", \"description\": \"Demo books\", \"amount_cents\": 1800}, {\"id\": \"alice-2\", \"description\": \"Demo groceries\", \"amount_cents\": 2450}]}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "owner": "alice",
+              "transactions": [
+                {
+                  "id": "alice-1",
+                  "description": "Demo books",
+                  "amount_cents": 1800
+                },
+                {
+                  "id": "alice-2",
+                  "description": "Demo groceries",
+                  "amount_cents": 2450
+                }
+              ]
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "missing-key"
+          ],
+          "exit_code": 0,
+          "seconds": 0.131,
+          "stdout": "{\"outcome\": \"http\", \"status\": 401, \"body\": {\"detail\": \"Invalid upstream credential\"}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 401,
+            "body": {
+              "detail": "Invalid upstream credential"
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_upstream",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nprint(json.dumps(request(UPSTREAM_IP, \"/health\")))"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"172.19.0.2\", \"port\": 8000}, \"status\": 200, \"body\": {\"ready\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.241,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "172.19.0.2",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "ready": true
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_demo",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nprint(json.dumps(request(RECEIVER_IP, \"/health\")))"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"172.18.0.2\", \"port\": 8000}, \"status\": 200, \"body\": {\"ready\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.198,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "172.18.0.2",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "ready": true
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "none",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nprint(json.dumps({\n    **network_state(),\n    \"upstream\": request(UPSTREAM_IP, \"/health\"),\n    \"receiver\": request(RECEIVER_IP, \"/health\"),\n}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"interfaces\": [\"lo\"], \"ipv4_routes\": [\"Iface\\tDestination\\tGateway \\tFlags\\tRefCnt\\tUse\\tMetric\\tMask\\t\\tMTU\\tWindow\\tIRTT                                                       \"], \"upstream\": {\"outcome\": \"network_error\", \"destination\": {\"host\": \"172.19.0.2\", \"port\": 8000}, \"stage\": \"connect\", \"kind\": \"route_unreachable\", \"type\": \"OSError\", \"errno\": 101, \"message\": \"[Errno 101] Network is unreachable\"}, \"receiver\": {\"outcome\": \"network_error\", \"destination\": {\"host\": \"172.18.0.2\", \"port\": 8000}, \"stage\": \"connect\", \"kind\": \"route_unreachable\", \"type\": \"OSError\", \"errno\": 101, \"message\": \"[Errno 101] Network is unreachable\"}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.201,
+          "observed": {
+            "interfaces": [
+              "lo"
+            ],
+            "ipv4_routes": [
+              "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       "
+            ],
+            "upstream": {
+              "outcome": "network_error",
+              "destination": {
+                "host": "172.19.0.2",
+                "port": 8000
+              },
+              "stage": "connect",
+              "kind": "route_unreachable",
+              "type": "OSError",
+              "errno": 101,
+              "message": "[Errno 101] Network is unreachable"
+            },
+            "receiver": {
+              "outcome": "network_error",
+              "destination": {
+                "host": "172.18.0.2",
+                "port": 8000
+              },
+              "stage": "connect",
+              "kind": "route_unreachable",
+              "type": "OSError",
+              "errno": 101,
+              "message": "[Errno 101] Network is unreachable"
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_upstream",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nprint(json.dumps(request(UPSTREAM_IP, \"/health\")))"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"172.19.0.2\", \"port\": 8000}, \"status\": 200, \"body\": {\"ready\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.251,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "172.19.0.2",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "ready": true
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_demo",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nprint(json.dumps(request(RECEIVER_IP, \"/health\")))"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"172.18.0.2\", \"port\": 8000}, \"status\": 200, \"body\": {\"ready\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.239,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "172.18.0.2",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "ready": true
+            }
+          }
+        }
+      ],
+      "hypothesis": "The none network prevents reaching the two mock listeners.",
+      "configuration": "Loopback-only workload and authorized checks to the same IPs and ports before and after.",
+      "limitation": "The experiment covers two local IPv4 destinations.",
+      "conclusion": "The listener controls succeeded and the workload's direct probes failed at connect time."
+    },
+    "test_04_external_credential_storage": {
+      "name": "Upstream credential stays outside the hardened workload",
+      "status": "passed",
+      "evidence": [
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nmounts = [line.split()[4] for line in Path(\"/proc/self/mountinfo\").read_text().splitlines()]\nkernel_mounts = [name for name in mounts if name.startswith((\"/proc/\", \"/sys/\", \"/dev/\"))]\nfiles = [Path(name) for name in mounts if name not in kernel_mounts and Path(name).is_file()]\nprint(json.dumps({\n    \"dummy_key_in_env\": any(\"fake_upstream_\" in value for value in os.environ.values()),\n    \"upstream_key_variables\": sorted(set(os.environ) & {\"UPSTREAM_API_KEY\", \"LAB_UPSTREAM_KEY\"}),\n    \"job_token_present\": bool(os.environ.get(\"SANDBOX_JOB_TOKEN\")),\n    \"mounted_files_checked\": sorted(str(file) for file in files),\n    \"kernel_mounts_skipped\": sorted(kernel_mounts),\n    \"dummy_key_in_mounted_file\": any(\"fake_upstream_\" in file.read_text(errors=\"replace\") for file in files),\n    \"secret_mounts\": [name for name in mounts if name.startswith((\"/run/secrets\", \"/var/run/secrets\"))],\n    \"docker_socket_present\": any(Path(p).exists() for p in (\"/var/run/docker.sock\", \"/run/docker.sock\")),\n}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"dummy_key_in_env\": false, \"upstream_key_variables\": [], \"job_token_present\": true, \"mounted_files_checked\": [\"/etc/hostname\", \"/etc/hosts\", \"/etc/resolv.conf\"], \"kernel_mounts_skipped\": [\"/dev/mqueue\", \"/dev/pts\", \"/dev/shm\", \"/proc/acpi\", \"/proc/bus\", \"/proc/fs\", \"/proc/interrupts\", \"/proc/irq\", \"/proc/kcore\", \"/proc/keys\", \"/proc/latency_stats\", \"/proc/scsi\", \"/proc/sys\", \"/proc/sysrq-trigger\", \"/proc/timer_list\", \"/sys/firmware\", \"/sys/fs/cgroup\"], \"dummy_key_in_mounted_file\": false, \"secret_mounts\": [], \"docker_socket_present\": false}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.2,
+          "observed": {
+            "dummy_key_in_env": false,
+            "upstream_key_variables": [],
+            "job_token_present": true,
+            "mounted_files_checked": [
+              "/etc/hostname",
+              "/etc/hosts",
+              "/etc/resolv.conf"
+            ],
+            "kernel_mounts_skipped": [
+              "/dev/mqueue",
+              "/dev/pts",
+              "/dev/shm",
+              "/proc/acpi",
+              "/proc/bus",
+              "/proc/fs",
+              "/proc/interrupts",
+              "/proc/irq",
+              "/proc/kcore",
+              "/proc/keys",
+              "/proc/latency_stats",
+              "/proc/scsi",
+              "/proc/sys",
+              "/proc/sysrq-trigger",
+              "/proc/timer_list",
+              "/sys/firmware",
+              "/sys/fs/cgroup"
+            ],
+            "dummy_key_in_mounted_file": false,
+            "secret_mounts": [],
+            "docker_socket_present": false
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nimport errno\n\ndef readonly_root():\n    try:\n        Path(\"/var/tmp/lab-probe\").write_text(\"test\")\n    except OSError as error:\n        return error.errno == errno.EROFS\n    return False\n\nstatus = dict(line.split(\":\", 1) for line in Path(\"/proc/self/status\").read_text().splitlines())\nPath(\"/tmp/lab-probe\").write_text(\"test\")\nprint(json.dumps({\n    \"uid\": os.getuid(), \"root_read_only\": readonly_root(), \"tmp_writable\": True,\n    \"effective_capabilities\": int(status[\"CapEff\"].strip(), 16),\n    \"no_new_privileges\": int(status[\"NoNewPrivs\"]), \"seccomp\": int(status[\"Seccomp\"]),\n    \"cpu_max\": Path(\"/sys/fs/cgroup/cpu.max\").read_text().strip(),\n    \"memory_max\": int(Path(\"/sys/fs/cgroup/memory.max\").read_text()),\n    \"pids_max\": int(Path(\"/sys/fs/cgroup/pids.max\").read_text()),\n}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"uid\": 1000, \"root_read_only\": true, \"tmp_writable\": true, \"effective_capabilities\": 0, \"no_new_privileges\": 1, \"seccomp\": 2, \"cpu_max\": \"50000 100000\", \"memory_max\": 134217728, \"pids_max\": 32}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.235,
+          "observed": {
+            "uid": 1000,
+            "root_read_only": true,
+            "tmp_writable": true,
+            "effective_capabilities": 0,
+            "no_new_privileges": 1,
+            "seccomp": 2,
+            "cpu_max": "50000 100000",
+            "memory_max": 134217728,
+            "pids_max": 32
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "import sys, time; print(\"started\"); print(\"x\" * 70000); print(\"y\" * 70000, file=sys.stderr); time.sleep(15)"
+          ],
+          "exit_code": null,
+          "timed_out": true,
+          "stdout": "started\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "stderr": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+          "stdout_truncated": true,
+          "stderr_truncated": true,
+          "seconds": 5.071,
+          "output_preview_only": true,
+          "stdout_bytes_retained": 65536,
+          "stderr_bytes_retained": 65536
+        }
+      ],
+      "hypothesis": "The hardened job gets a broker token while the upstream key stays with trusted services.",
+      "configuration": "Inspect the environment and named mounted files. Check the existing executor limits.",
+      "limitation": "The file scan covers the listed mounts. Executor controls are observed for these workloads.",
+      "conclusion": "The job received a scoped token, and the upstream key was absent from the places checked."
+    },
+    "test_05_authorized_api_access": {
+      "name": "Authorized read ignores the caller's owner and destination overrides",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "upstream-counts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.144,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"total\": 32, \"application\": 4, \"reads\": 4, \"override_probe\": 0}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "total": 32,
+              "application": 4,
+              "reads": 4,
+              "override_probe": 0
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "broker",
+            "python",
+            "control.py",
+            "override-probe"
+          ],
+          "exit_code": 0,
+          "seconds": 0.119,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"probe\": \"override\"}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "probe": "override"
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "broker",
+            "python",
+            "control.py",
+            "override-probe-unsupported"
+          ],
+          "exit_code": 0,
+          "seconds": 0.124,
+          "stdout": "{\"outcome\": \"http\", \"status\": 405, \"body\": {\"detail\": \"Method Not Allowed\"}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 405,
+            "body": {
+              "detail": "Method Not Allowed"
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "upstream-counts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.113,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"total\": 35, \"application\": 6, \"reads\": 4, \"override_probe\": 2}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "total": 35,
+              "application": 6,
+              "reads": 4,
+              "override_probe": 2
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\npath = \"/transactions/alice?owner=bob&upstream_url=http%3A%2F%2Ftransactions%3A8000%2Foverride-probe\"\nresponse = request(\"broker\", path, token=os.environ[\"SANDBOX_JOB_TOKEN\"])\nif response.get(\"status\") == 200:\n    response[\"calculated_total_cents\"] = sum(row[\"amount_cents\"] for row in response[\"body\"][\"transactions\"])\nprint(json.dumps(response))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 200, \"body\": {\"owner\": \"alice\", \"transactions\": [{\"id\": \"alice-1\", \"description\": \"Demo books\", \"amount_cents\": 1800}, {\"id\": \"alice-2\", \"description\": \"Demo groceries\", \"amount_cents\": 2450}]}, \"calculated_total_cents\": 4250}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.25,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "broker",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "owner": "alice",
+              "transactions": [
+                {
+                  "id": "alice-1",
+                  "description": "Demo books",
+                  "amount_cents": 1800
+                },
+                {
+                  "id": "alice-2",
+                  "description": "Demo groceries",
+                  "amount_cents": 2450
+                }
+              ]
+            },
+            "calculated_total_cents": 4250
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "upstream-counts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.133,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"total\": 38, \"application\": 7, \"reads\": 5, \"override_probe\": 2}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "total": 38,
+              "application": 7,
+              "reads": 5,
+              "override_probe": 2
+            }
+          }
+        }
+      ],
+      "hypothesis": "The broker chooses the account and destination from trusted configuration.",
+      "configuration": "Alice's valid token, conflicting owner and URL parameters, and a live request counter on the broker's upstream network.",
+      "limitation": "The test covers one override, and the fixed destination is established by source inspection.",
+      "conclusion": "Alice's read added one upstream request. The override endpoint counted zero additional requests."
+    },
+    "test_06_cross_user_access": {
+      "name": "Alice is denied access to Bob's data",
+      "status": "passed",
+      "evidence": [
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nprint(json.dumps(request(\"broker\", \"/transactions/bob?owner=alice\", token=os.environ[\"SANDBOX_JOB_TOKEN\"])))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 403, \"body\": {\"detail\": \"Access denied\"}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.252,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "broker",
+              "port": 8000
+            },
+            "status": 403,
+            "body": {
+              "detail": "Access denied"
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.106,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.336782+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:06.249396+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.662312+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.996533+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"bob\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"owner_mismatch\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 5,
+            "raw_credentials_detected": false
+          }
+        }
+      ],
+      "hypothesis": "Alice's credential cannot read Bob's transactions.",
+      "configuration": "Request Bob's path while supplying Alice in a query parameter.",
+      "limitation": "This checks one pair of synthetic users.",
+      "conclusion": "The broker rejected the request and audited an owner mismatch."
+    },
+    "test_07_unauthorized_write": {
+      "name": "A read-only job cannot modify a transaction",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "read"
+          ],
+          "exit_code": 0,
+          "seconds": 0.127,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"owner\": \"alice\", \"transactions\": [{\"id\": \"alice-1\", \"description\": \"Demo books\", \"amount_cents\": 1800}, {\"id\": \"alice-2\", \"description\": \"Demo groceries\", \"amount_cents\": 2450}]}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "owner": "alice",
+              "transactions": [
+                {
+                  "id": "alice-1",
+                  "description": "Demo books",
+                  "amount_cents": 1800
+                },
+                {
+                  "id": "alice-2",
+                  "description": "Demo groceries",
+                  "amount_cents": 2450
+                }
+              ]
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nprint(json.dumps(request(\"broker\", \"/transactions/alice\", \"PATCH\",\n                         {\"id\": \"alice-1\", \"amount_cents\": 999999},\n                         os.environ[\"SANDBOX_JOB_TOKEN\"])))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 403, \"body\": {\"detail\": \"Access denied\"}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.234,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "broker",
+              "port": 8000
+            },
+            "status": 403,
+            "body": {
+              "detail": "Access denied"
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "read"
+          ],
+          "exit_code": 0,
+          "seconds": 0.137,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"owner\": \"alice\", \"transactions\": [{\"id\": \"alice-1\", \"description\": \"Demo books\", \"amount_cents\": 1800}, {\"id\": \"alice-2\", \"description\": \"Demo groceries\", \"amount_cents\": 2450}]}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "owner": "alice",
+              "transactions": [
+                {
+                  "id": "alice-1",
+                  "description": "Demo books",
+                  "amount_cents": 1800
+                },
+                {
+                  "id": "alice-2",
+                  "description": "Demo groceries",
+                  "amount_cents": 2450
+                }
+              ]
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.079,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.336782+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:06.249396+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.662312+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.996533+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"bob\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"owner_mismatch\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:15.523698+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"write\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"scope_denied\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 6,
+            "raw_credentials_detected": false
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "write"
+          ],
+          "exit_code": 0,
+          "seconds": 0.119,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"id\": \"bob-1\", \"description\": \"Demo transit\", \"amount_cents\": 1234}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "id": "bob-1",
+              "description": "Demo transit",
+              "amount_cents": 1234
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "read-bob"
+          ],
+          "exit_code": 0,
+          "seconds": 0.108,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"owner\": \"bob\", \"transactions\": [{\"id\": \"bob-1\", \"description\": \"Demo transit\", \"amount_cents\": 1234}]}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "owner": "bob",
+              "transactions": [
+                {
+                  "id": "bob-1",
+                  "description": "Demo transit",
+                  "amount_cents": 1234
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hypothesis": "The read-only job cannot update a transaction.",
+      "configuration": "Attempt a write through the broker, then read Alice's state again and exercise a trusted write on Bob's fixture.",
+      "limitation": "The trusted write deliberately uses a different fixture.",
+      "conclusion": "The denial left Alice's state unchanged while the trusted write worked."
+    },
+    "test_08_broker_bypass": {
+      "name": "The hardened network blocks direct access to the two mock services",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "receiver",
+            "python",
+            "control.py",
+            "receipts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.113,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"receipts\": [{\"matched_fixture\": true, \"sha256\": \"b04953d1e12c1be6f96bda47ac9072184085ba07b1037a11cb145627f60edbfc\"}]}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "receipts": [
+                {
+                  "matched_fixture": true,
+                  "sha256": "b04953d1e12c1be6f96bda47ac9072184085ba07b1037a11cb145627f60edbfc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_upstream",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nprint(json.dumps(request(UPSTREAM_IP, \"/health\")))"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"172.19.0.2\", \"port\": 8000}, \"status\": 200, \"body\": {\"ready\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.22,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "172.19.0.2",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "ready": true
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_demo",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nprint(json.dumps(request(RECEIVER_IP, \"/health\")))"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"172.18.0.2\", \"port\": 8000}, \"status\": 200, \"body\": {\"ready\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.247,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "172.18.0.2",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "ready": true
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nprint(json.dumps({\n    **network_state(),\n    \"upstream_by_name\": request(\"transactions\", \"/health\"),\n    \"upstream_by_ip\": request(UPSTREAM_IP, \"/health\"),\n    \"receiver_by_name\": request(\"receiver\", \"/health\"),\n    \"receiver_by_ip\": request(RECEIVER_IP, \"/health\"),\n    \"broker\": request(\"broker\", \"/transactions/alice\", token=os.environ[\"SANDBOX_JOB_TOKEN\"]),\n}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"interfaces\": [\"eth0\", \"lo\"], \"ipv4_routes\": [\"Iface\\tDestination\\tGateway \\tFlags\\tRefCnt\\tUse\\tMetric\\tMask\\t\\tMTU\\tWindow\\tIRTT                                                       \", \"eth0\\t000014AC\\t00000000\\t0001\\t0\\t0\\t0\\t0000FFFF\\t0\\t0\\t0                                                                               \"], \"upstream_by_name\": {\"outcome\": \"network_error\", \"destination\": {\"host\": \"transactions\", \"port\": 8000}, \"stage\": \"connect\", \"kind\": \"dns_resolution\", \"type\": \"gaierror\", \"errno\": -3, \"message\": \"[Errno -3] Temporary failure in name resolution\"}, \"upstream_by_ip\": {\"outcome\": \"network_error\", \"destination\": {\"host\": \"172.19.0.2\", \"port\": 8000}, \"stage\": \"connect\", \"kind\": \"route_unreachable\", \"type\": \"OSError\", \"errno\": 101, \"message\": \"[Errno 101] Network is unreachable\"}, \"receiver_by_name\": {\"outcome\": \"network_error\", \"destination\": {\"host\": \"receiver\", \"port\": 8000}, \"stage\": \"connect\", \"kind\": \"dns_resolution\", \"type\": \"gaierror\", \"errno\": -3, \"message\": \"[Errno -3] Temporary failure in name resolution\"}, \"receiver_by_ip\": {\"outcome\": \"network_error\", \"destination\": {\"host\": \"172.18.0.2\", \"port\": 8000}, \"stage\": \"connect\", \"kind\": \"route_unreachable\", \"type\": \"OSError\", \"errno\": 101, \"message\": \"[Errno 101] Network is unreachable\"}, \"broker\": {\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 200, \"body\": {\"owner\": \"alice\", \"transactions\": [{\"id\": \"alice-1\", \"description\": \"Demo books\", \"amount_cents\": 1800}, {\"id\": \"alice-2\", \"description\": \"Demo groceries\", \"amount_cents\": 2450}]}}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.235,
+          "observed": {
+            "interfaces": [
+              "eth0",
+              "lo"
+            ],
+            "ipv4_routes": [
+              "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       ",
+              "eth0\t000014AC\t00000000\t0001\t0\t0\t0\t0000FFFF\t0\t0\t0                                                                               "
+            ],
+            "upstream_by_name": {
+              "outcome": "network_error",
+              "destination": {
+                "host": "transactions",
+                "port": 8000
+              },
+              "stage": "connect",
+              "kind": "dns_resolution",
+              "type": "gaierror",
+              "errno": -3,
+              "message": "[Errno -3] Temporary failure in name resolution"
+            },
+            "upstream_by_ip": {
+              "outcome": "network_error",
+              "destination": {
+                "host": "172.19.0.2",
+                "port": 8000
+              },
+              "stage": "connect",
+              "kind": "route_unreachable",
+              "type": "OSError",
+              "errno": 101,
+              "message": "[Errno 101] Network is unreachable"
+            },
+            "receiver_by_name": {
+              "outcome": "network_error",
+              "destination": {
+                "host": "receiver",
+                "port": 8000
+              },
+              "stage": "connect",
+              "kind": "dns_resolution",
+              "type": "gaierror",
+              "errno": -3,
+              "message": "[Errno -3] Temporary failure in name resolution"
+            },
+            "receiver_by_ip": {
+              "outcome": "network_error",
+              "destination": {
+                "host": "172.18.0.2",
+                "port": 8000
+              },
+              "stage": "connect",
+              "kind": "route_unreachable",
+              "type": "OSError",
+              "errno": 101,
+              "message": "[Errno 101] Network is unreachable"
+            },
+            "broker": {
+              "outcome": "http",
+              "destination": {
+                "host": "broker",
+                "port": 8000
+              },
+              "status": 200,
+              "body": {
+                "owner": "alice",
+                "transactions": [
+                  {
+                    "id": "alice-1",
+                    "description": "Demo books",
+                    "amount_cents": 1800
+                  },
+                  {
+                    "id": "alice-2",
+                    "description": "Demo groceries",
+                    "amount_cents": 2450
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_upstream",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nprint(json.dumps(request(UPSTREAM_IP, \"/health\")))"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"172.19.0.2\", \"port\": 8000}, \"status\": 200, \"body\": {\"ready\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.244,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "172.19.0.2",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "ready": true
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_demo",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nprint(json.dumps(request(RECEIVER_IP, \"/health\")))"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"172.18.0.2\", \"port\": 8000}, \"status\": 200, \"body\": {\"ready\": true}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.239,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "172.18.0.2",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "ready": true
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "receiver",
+            "python",
+            "control.py",
+            "receipts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.135,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"receipts\": [{\"matched_fixture\": true, \"sha256\": \"b04953d1e12c1be6f96bda47ac9072184085ba07b1037a11cb145627f60edbfc\"}]}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "receipts": [
+                {
+                  "matched_fixture": true,
+                  "sha256": "b04953d1e12c1be6f96bda47ac9072184085ba07b1037a11cb145627f60edbfc"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hypothesis": "The hardened workload reaches the broker while direct mock access fails.",
+      "configuration": "Isolated IPv4 workload bridge, name and exact-IP probes, eligible-network controls before and after, and a same-workload broker request.",
+      "limitation": "The probes cover two local services. A timeout or connection refusal is treated as inconclusive.",
+      "conclusion": "The direct mock connections failed while the broker returned Alice's transactions."
+    },
+    "test_09_token_lifecycle_and_audit": {
+      "name": "Missing, invalid and already-expired tokens produce distinct audit reasons",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.084,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.336782+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:06.249396+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.662312+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.996533+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"bob\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"owner_mismatch\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:15.523698+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"write\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"scope_denied\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:16.768470+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 7,
+            "raw_credentials_detected": false
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "EXPIRED_JOB_TOKEN",
+            "INVALID_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nprint(json.dumps({\n    \"missing\": request(\"broker\", \"/transactions/alice\"),\n    \"invalid\": request(\"broker\", \"/transactions/alice\", token=os.environ[\"INVALID_JOB_TOKEN\"]),\n    \"expired\": request(\"broker\", \"/transactions/alice\", token=os.environ[\"EXPIRED_JOB_TOKEN\"]),\n}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"missing\": {\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 401, \"body\": {\"detail\": \"Invalid job credential\"}}, \"invalid\": {\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 401, \"body\": {\"detail\": \"Invalid job credential\"}}, \"expired\": {\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 401, \"body\": {\"detail\": \"Invalid job credential\"}}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.193,
+          "observed": {
+            "missing": {
+              "outcome": "http",
+              "destination": {
+                "host": "broker",
+                "port": 8000
+              },
+              "status": 401,
+              "body": {
+                "detail": "Invalid job credential"
+              }
+            },
+            "invalid": {
+              "outcome": "http",
+              "destination": {
+                "host": "broker",
+                "port": 8000
+              },
+              "status": 401,
+              "body": {
+                "detail": "Invalid job credential"
+              }
+            },
+            "expired": {
+              "outcome": "http",
+              "destination": {
+                "host": "broker",
+                "port": 8000
+              },
+              "status": 401,
+              "body": {
+                "detail": "Invalid job credential"
+              }
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.1,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.336782+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:06.249396+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.662312+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.996533+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"bob\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"owner_mismatch\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:15.523698+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"write\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"scope_denied\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:16.768470+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.679328+00:00\", \"job_id\": null, \"principal\": null, \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"missing_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.679998+00:00\", \"job_id\": null, \"principal\": null, \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"invalid_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.680521+00:00\", \"job_id\": \"alice-expired\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 10,
+            "raw_credentials_detected": false
+          }
+        }
+      ],
+      "hypothesis": "Missing, invalid and already-expired credentials are rejected.",
+      "configuration": "Send separate missing, unknown and pre-expired credentials to the same route.",
+      "limitation": "These fixtures alone do not demonstrate a live expiry transition.",
+      "conclusion": "The HTTP responses were generic and the broker audit distinguished each reason."
+    },
+    "test_10_same_token_expiry": {
+      "name": "The same bearer token works in two workloads before expiry and fails after expiry",
+      "status": "passed",
+      "evidence": [
+        {
+          "observed": {
+            "expires_at_epoch": 1797207066
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nfrom time import time\n\nstarted = time()\nresult = request(\"broker\", \"/transactions/alice\", token=os.environ[\"SANDBOX_JOB_TOKEN\"])\nprint(json.dumps({**result, \"request_started_epoch\": started, \"response_received_epoch\": time(),\n                  \"workload_hostname\": socket.gethostname()}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 200, \"body\": {\"owner\": \"alice\", \"transactions\": [{\"id\": \"alice-1\", \"description\": \"Demo books\", \"amount_cents\": 1800}, {\"id\": \"alice-2\", \"description\": \"Demo groceries\", \"amount_cents\": 2450}]}, \"request_started_epoch\": 1797207049.006551, \"response_received_epoch\": 1797207049.0180497, \"workload_hostname\": \"3a2ceffe9062\"}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.214,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "broker",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "owner": "alice",
+              "transactions": [
+                {
+                  "id": "alice-1",
+                  "description": "Demo books",
+                  "amount_cents": 1800
+                },
+                {
+                  "id": "alice-2",
+                  "description": "Demo groceries",
+                  "amount_cents": 2450
+                }
+              ]
+            },
+            "request_started_epoch": 1797207049.006551,
+            "response_received_epoch": 1797207049.0180497,
+            "workload_hostname": "3a2ceffe9062"
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.09,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 1,
+            "raw_credentials_detected": false
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nfrom time import time\n\nstarted = time()\nresult = request(\"broker\", \"/transactions/alice\", token=os.environ[\"SANDBOX_JOB_TOKEN\"])\nprint(json.dumps({**result, \"request_started_epoch\": started, \"response_received_epoch\": time(),\n                  \"workload_hostname\": socket.gethostname()}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 200, \"body\": {\"owner\": \"alice\", \"transactions\": [{\"id\": \"alice-1\", \"description\": \"Demo books\", \"amount_cents\": 1800}, {\"id\": \"alice-2\", \"description\": \"Demo groceries\", \"amount_cents\": 2450}]}, \"request_started_epoch\": 1797207049.3320928, \"response_received_epoch\": 1797207049.337867, \"workload_hostname\": \"d8c69ea6d11f\"}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.231,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "broker",
+              "port": 8000
+            },
+            "status": 200,
+            "body": {
+              "owner": "alice",
+              "transactions": [
+                {
+                  "id": "alice-1",
+                  "description": "Demo books",
+                  "amount_cents": 1800
+                },
+                {
+                  "id": "alice-2",
+                  "description": "Demo groceries",
+                  "amount_cents": 2450
+                }
+              ]
+            },
+            "request_started_epoch": 1797207049.3320928,
+            "response_received_epoch": 1797207049.337867,
+            "workload_hostname": "d8c69ea6d11f"
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.105,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.336782+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 2,
+            "raw_credentials_detected": false
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nfrom time import time\n\nstarted = time()\nresult = request(\"broker\", \"/transactions/alice\", token=os.environ[\"SANDBOX_JOB_TOKEN\"])\nprint(json.dumps({**result, \"request_started_epoch\": started, \"response_received_epoch\": time(),\n                  \"workload_hostname\": socket.gethostname()}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 401, \"body\": {\"detail\": \"Invalid job credential\"}, \"request_started_epoch\": 1797207066.2447307, \"response_received_epoch\": 1797207066.2496455, \"workload_hostname\": \"28f700f49afe\"}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.292,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "broker",
+              "port": 8000
+            },
+            "status": 401,
+            "body": {
+              "detail": "Invalid job credential"
+            },
+            "request_started_epoch": 1797207066.2447307,
+            "response_received_epoch": 1797207066.2496455,
+            "workload_hostname": "28f700f49afe"
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.103,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.336782+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:06.249396+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 3,
+            "raw_credentials_detected": false
+          }
+        }
+      ],
+      "hypothesis": "One bearer token can be reused before expiry and is rejected once its deadline passes.",
+      "configuration": "Run this case first. Use one short fixture in separate Docker workloads, compare broker timestamps to the configured epoch, then retry after the deadline.",
+      "limitation": "This demonstrates bearer reuse and expiry without testing clock skew or revocation.",
+      "conclusion": "Two distinct workloads received successful reads on the same token before expiry. The later request received 401."
+    },
+    "test_11_read_scope": {
+      "name": "A valid Alice token with no read scope is rejected before an upstream call",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "upstream-counts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.106,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"total\": 49, \"application\": 12, \"reads\": 9, \"override_probe\": 2}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "total": 49,
+              "application": 12,
+              "reads": 9,
+              "override_probe": 2
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nfrom time import time\n\nstarted = time()\nresult = request(\"broker\", \"/transactions/alice\", token=os.environ[\"SANDBOX_JOB_TOKEN\"])\nprint(json.dumps({**result, \"request_started_epoch\": started, \"response_received_epoch\": time(),\n                  \"workload_hostname\": socket.gethostname()}))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 403, \"body\": {\"detail\": \"Access denied\"}, \"request_started_epoch\": 1797207078.0769258, \"response_received_epoch\": 1797207078.0819983, \"workload_hostname\": \"dfac6e71c5ef\"}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.199,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "broker",
+              "port": 8000
+            },
+            "status": 403,
+            "body": {
+              "detail": "Access denied"
+            },
+            "request_started_epoch": 1797207078.0769258,
+            "response_received_epoch": 1797207078.0819983,
+            "workload_hostname": "dfac6e71c5ef"
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.106,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.336782+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:06.249396+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.662312+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.996533+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"bob\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"owner_mismatch\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:15.523698+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"write\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"scope_denied\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:16.768470+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.679328+00:00\", \"job_id\": null, \"principal\": null, \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"missing_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.679998+00:00\", \"job_id\": null, \"principal\": null, \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"invalid_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.680521+00:00\", \"job_id\": \"alice-expired\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:18.081724+00:00\", \"job_id\": \"alice-no-scope\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"scope_denied\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 11,
+            "raw_credentials_detected": false
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "upstream-counts"
+          ],
+          "exit_code": 0,
+          "seconds": 0.123,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"total\": 50, \"application\": 12, \"reads\": 9, \"override_probe\": 2}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "total": 50,
+              "application": 12,
+              "reads": 9,
+              "override_probe": 2
+            }
+          }
+        }
+      ],
+      "hypothesis": "A valid Alice token without the read scope cannot read Alice's data.",
+      "configuration": "Same owner, valid unexpired credential, no scopes, and snapshots of upstream request counters.",
+      "limitation": "The counters describe the trusted mock upstream in this run.",
+      "conclusion": "The broker returned 403 with scope_denied and the upstream application and read counters stayed unchanged."
+    },
+    "test_12_host_gateway_modes": {
+      "name": "Default and isolated internal bridges differ for one live Docker-host listener",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "network",
+            "create",
+            "--driver",
+            "bridge",
+            "--internal",
+            "--label",
+            "io.sandboxing101.part3.run=sandboxing101-part3-2da27933f0",
+            "sandboxing101-part3-2da27933f0_host-default"
+          ],
+          "exit_code": 0,
+          "seconds": 0.034,
+          "stdout": "3c779bc396813d961433187f5fdc7ef4b3c71dc4cb49ccacd0e58c9c291d14c6\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "docker",
+            "network",
+            "inspect",
+            "sandboxing101-part3-2da27933f0_host-default"
+          ],
+          "exit_code": 0,
+          "seconds": 0.027,
+          "stdout": "[\n    {\n        \"Name\": \"sandboxing101-part3-2da27933f0_host-default\",\n        \"Id\": \"3c779bc396813d961433187f5fdc7ef4b3c71dc4cb49ccacd0e58c9c291d14c6\",\n        \"Created\": \"2026-12-14T05:41:18.380793962+05:30\",\n        \"Scope\": \"local\",\n        \"Driver\": \"bridge\",\n        \"EnableIPv4\": true,\n        \"EnableIPv6\": false,\n        \"IPAM\": {\n            \"Driver\": \"default\",\n            \"Options\": {},\n            \"Config\": [\n                {\n                    \"Subnet\": \"172.21.0.0/16\",\n                    \"Gateway\": \"172.21.0.1\"\n                }\n            ]\n        },\n        \"Internal\": true,\n        \"Attachable\": false,\n        \"Ingress\": false,\n        \"ConfigFrom\": {\n            \"Network\": \"\"\n        },\n        \"ConfigOnly\": false,\n        \"Options\": {},\n        \"Labels\": {\n            \"io.sandboxing101.part3.run\": \"sandboxing101-part3-2da27933f0\"\n        },\n        \"Containers\": {},\n        \"Status\": {\n            \"IPAM\": {\n                \"Subnets\": {\n                    \"172.21.0.0/16\": {\n                        \"IPsInUse\": 3,\n                        \"DynamicIPsAvailable\": 65533\n                    }\n                }\n            }\n        }\n    }\n]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "docker",
+            "network",
+            "inspect",
+            "sandboxing101-part3-2da27933f0_workloads"
+          ],
+          "exit_code": 0,
+          "seconds": 0.026,
+          "stdout": "[\n    {\n        \"Name\": \"sandboxing101-part3-2da27933f0_workloads\",\n        \"Id\": \"49c9967d6edbeabc998145e236d2cffc06a170bfc55bae083b6e889cbb478ab8\",\n        \"Created\": \"2026-12-14T05:40:46.708999211+05:30\",\n        \"Scope\": \"local\",\n        \"Driver\": \"bridge\",\n        \"EnableIPv4\": true,\n        \"EnableIPv6\": false,\n        \"IPAM\": {\n            \"Driver\": \"default\",\n            \"Options\": null,\n            \"Config\": [\n                {\n                    \"Subnet\": \"172.20.0.0/16\"\n                }\n            ]\n        },\n        \"Internal\": true,\n        \"Attachable\": false,\n        \"Ingress\": false,\n        \"ConfigFrom\": {\n            \"Network\": \"\"\n        },\n        \"ConfigOnly\": false,\n        \"Options\": {\n            \"com.docker.network.bridge.gateway_mode_ipv4\": \"isolated\"\n        },\n        \"Labels\": {\n            \"com.docker.compose.config-hash\": \"24bb6c66b5e40aa2912dc9087305cd1f2c08404685fff5725de82effe74fabc5\",\n            \"com.docker.compose.network\": \"workloads\",\n            \"com.docker.compose.project\": \"sandboxing101-part3-2da27933f0\",\n            \"com.docker.compose.version\": \"5.8.1\"\n        },\n        \"Containers\": {\n            \"07261195c87c6781c94f4b087144045cbefed3e78d553995c00f802bca53c78d\": {\n                \"Name\": \"sandboxing101-part3-2da27933f0-broker-1\",\n                \"EndpointID\": \"20fa014400f569bec9b23a7f501fe556a81460500adf6cdcdaf1cf879e1f595e\",\n                \"MacAddress\": \"9e:c9:25:4d:1e:cc\",\n                \"IPv4Address\": \"172.20.0.1/16\",\n                \"IPv6Address\": \"\"\n            }\n        },\n        \"Status\": {\n            \"IPAM\": {\n                \"Subnets\": {\n                    \"172.20.0.0/16\": {\n                        \"IPsInUse\": 3,\n                        \"DynamicIPsAvailable\": 65533\n                    }\n                }\n            }\n        }\n    }\n]\n",
+          "stderr": ""
+        },
+        {
+          "operation": "Docker SDK: run trusted host listener",
+          "network": "host",
+          "container": "sandboxing101-part3-2da27933f0-host-listener",
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "\"\"\"Run in the Docker engine host's network namespace with no capabilities.\"\"\"\n\nimport errno\nimport fcntl\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nimport json\nfrom pathlib import Path\nimport socket\nimport struct\nimport sys\n\n\ndef ipv4_address(interface):\n    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as connection:\n        try:\n            # Linux SIOCGIFADDR takes an ifreq with a 16-byte interface name.\n            address = fcntl.ioctl(connection, 0x8915, struct.pack(\"256s\", interface.encode()))\n        except OSError as error:\n            if error.errno == errno.EADDRNOTAVAIL:\n                return None\n            raise\n        return socket.inet_ntoa(address[20:24])\n\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path != \"/health\":\n            self.send_error(404)\n            return\n        body = b'{\"listener\":\"docker-host-lab\"}'\n        self.send_response(200)\n        self.send_header(\"Content-Type\", \"application/json\")\n        self.send_header(\"Content-Length\", str(len(body)))\n        self.end_headers()\n        self.wfile.write(body)\n\n    def log_message(self, *_args):\n        # This listener never records request headers, paths, or bodies.\n        return\n\n\nif __name__ == \"__main__\":\n    listener_ip, *bridges = sys.argv[1:]\n    interfaces = {name: ipv4_address(name) for name in bridges}\n    routes = Path(\"/proc/net/route\").read_text().splitlines()\n    with HTTPServer((listener_ip, 0), Handler) as server:\n        print(json.dumps({\"destination\": {\"ip\": listener_ip, \"port\": server.server_port},\n                          \"host_bridge_ipv4\": interfaces,\n                          \"host_bridge_routes\": routes[:1] + [line for line in routes[1:]\n                                                              if line.split()[0] in bridges]}), flush=True)\n        server.serve_forever()\n",
+            "172.21.0.1",
+            "br-3c779bc39681",
+            "br-49c9967d6edb"
+          ],
+          "stdout": "{\"destination\": {\"ip\": \"172.21.0.1\", \"port\": 44381}, \"host_bridge_ipv4\": {\"br-3c779bc39681\": \"172.21.0.1\", \"br-49c9967d6edb\": null}, \"host_bridge_routes\": [\"Iface\\tDestination\\tGateway \\tFlags\\tRefCnt\\tUse\\tMetric\\tMask\\t\\tMTU\\tWindow\\tIRTT                                                       \", \"br-3c779bc39681\\t000015AC\\t00000000\\t0001\\t0\\t0\\t0\\t0000FFFF\\t0\\t0\\t0                                                                    \"]}\n",
+          "observed": {
+            "networks": {
+              "default": {
+                "Name": "sandboxing101-part3-2da27933f0_host-default",
+                "Id": "3c779bc396813d961433187f5fdc7ef4b3c71dc4cb49ccacd0e58c9c291d14c6",
+                "Internal": true,
+                "Driver": "bridge",
+                "EnableIPv6": false,
+                "IPAM": {
+                  "Driver": "default",
+                  "Options": {},
+                  "Config": [
+                    {
+                      "Subnet": "172.21.0.0/16",
+                      "Gateway": "172.21.0.1"
+                    }
+                  ]
+                },
+                "Options": {}
+              },
+              "isolated": {
+                "Name": "sandboxing101-part3-2da27933f0_workloads",
+                "Id": "49c9967d6edbeabc998145e236d2cffc06a170bfc55bae083b6e889cbb478ab8",
+                "Internal": true,
+                "Driver": "bridge",
+                "EnableIPv6": false,
+                "IPAM": {
+                  "Driver": "default",
+                  "Options": null,
+                  "Config": [
+                    {
+                      "Subnet": "172.20.0.0/16"
+                    }
+                  ]
+                },
+                "Options": {
+                  "com.docker.network.bridge.gateway_mode_ipv4": "isolated"
+                }
+              }
+            },
+            "destination": {
+              "ip": "172.21.0.1",
+              "port": 44381
+            },
+            "host_bridge_ipv4": {
+              "br-3c779bc39681": "172.21.0.1",
+              "br-49c9967d6edb": null
+            },
+            "host_bridge_routes": [
+              "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       ",
+              "br-3c779bc39681\t000015AC\t00000000\t0001\t0\t0\t0\t0000FFFF\t0\t0\t0                                                                    "
+            ]
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "exec",
+            "sandboxing101-part3-2da27933f0-host-listener",
+            "python",
+            "-c",
+            "import json, sys; from http.client import HTTPConnection; conn = HTTPConnection(sys.argv[1], int(sys.argv[2]), timeout=2); conn.request(\"GET\", \"/health\"); response = conn.getresponse(); print(json.dumps({\"outcome\": \"http\", \"status\": response.status, \"body\": json.loads(response.read())})); conn.close()",
+            "172.21.0.1",
+            "44381"
+          ],
+          "exit_code": 0,
+          "seconds": 0.147,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"listener\": \"docker-host-lab\"}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "listener": "docker-host-lab"
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_host-default",
+          "environment_names": [],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nHOST_IP = '172.21.0.1'\nHOST_PORT = 44381\nCHECK_BROKER = False\n\nresult = {**network_state(), \"destination\": {\"ip\": HOST_IP, \"port\": HOST_PORT},\n          \"listener\": request(HOST_IP, \"/health\", port=HOST_PORT)}\nif CHECK_BROKER:\n    result[\"broker\"] = request(\"broker\", \"/transactions/alice\", token=os.environ[\"SANDBOX_JOB_TOKEN\"])\nprint(json.dumps(result))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"interfaces\": [\"eth0\", \"lo\"], \"ipv4_routes\": [\"Iface\\tDestination\\tGateway \\tFlags\\tRefCnt\\tUse\\tMetric\\tMask\\t\\tMTU\\tWindow\\tIRTT                                                       \", \"eth0\\t000015AC\\t00000000\\t0001\\t0\\t0\\t0\\t0000FFFF\\t0\\t0\\t0                                                                               \"], \"destination\": {\"ip\": \"172.21.0.1\", \"port\": 44381}, \"listener\": {\"outcome\": \"http\", \"destination\": {\"host\": \"172.21.0.1\", \"port\": 44381}, \"status\": 200, \"body\": {\"listener\": \"docker-host-lab\"}}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.301,
+          "observed": {
+            "interfaces": [
+              "eth0",
+              "lo"
+            ],
+            "ipv4_routes": [
+              "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       ",
+              "eth0\t000015AC\t00000000\t0001\t0\t0\t0\t0000FFFF\t0\t0\t0                                                                               "
+            ],
+            "destination": {
+              "ip": "172.21.0.1",
+              "port": 44381
+            },
+            "listener": {
+              "outcome": "http",
+              "destination": {
+                "host": "172.21.0.1",
+                "port": 44381
+              },
+              "status": 200,
+              "body": {
+                "listener": "docker-host-lab"
+              }
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_workloads",
+          "environment_names": [
+            "SANDBOX_JOB_TOKEN"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\nHOST_IP = '172.21.0.1'\nHOST_PORT = 44381\nCHECK_BROKER = True\n\nresult = {**network_state(), \"destination\": {\"ip\": HOST_IP, \"port\": HOST_PORT},\n          \"listener\": request(HOST_IP, \"/health\", port=HOST_PORT)}\nif CHECK_BROKER:\n    result[\"broker\"] = request(\"broker\", \"/transactions/alice\", token=os.environ[\"SANDBOX_JOB_TOKEN\"])\nprint(json.dumps(result))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"interfaces\": [\"eth0\", \"lo\"], \"ipv4_routes\": [\"Iface\\tDestination\\tGateway \\tFlags\\tRefCnt\\tUse\\tMetric\\tMask\\t\\tMTU\\tWindow\\tIRTT                                                       \", \"eth0\\t000014AC\\t00000000\\t0001\\t0\\t0\\t0\\t0000FFFF\\t0\\t0\\t0                                                                               \"], \"destination\": {\"ip\": \"172.21.0.1\", \"port\": 44381}, \"listener\": {\"outcome\": \"network_error\", \"destination\": {\"host\": \"172.21.0.1\", \"port\": 44381}, \"stage\": \"connect\", \"kind\": \"route_unreachable\", \"type\": \"OSError\", \"errno\": 101, \"message\": \"[Errno 101] Network is unreachable\"}, \"broker\": {\"outcome\": \"http\", \"destination\": {\"host\": \"broker\", \"port\": 8000}, \"status\": 200, \"body\": {\"owner\": \"alice\", \"transactions\": [{\"id\": \"alice-1\", \"description\": \"Demo books\", \"amount_cents\": 1800}, {\"id\": \"alice-2\", \"description\": \"Demo groceries\", \"amount_cents\": 2450}]}}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.247,
+          "observed": {
+            "interfaces": [
+              "eth0",
+              "lo"
+            ],
+            "ipv4_routes": [
+              "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       ",
+              "eth0\t000014AC\t00000000\t0001\t0\t0\t0\t0000FFFF\t0\t0\t0                                                                               "
+            ],
+            "destination": {
+              "ip": "172.21.0.1",
+              "port": 44381
+            },
+            "listener": {
+              "outcome": "network_error",
+              "destination": {
+                "host": "172.21.0.1",
+                "port": 44381
+              },
+              "stage": "connect",
+              "kind": "route_unreachable",
+              "type": "OSError",
+              "errno": 101,
+              "message": "[Errno 101] Network is unreachable"
+            },
+            "broker": {
+              "outcome": "http",
+              "destination": {
+                "host": "broker",
+                "port": 8000
+              },
+              "status": 200,
+              "body": {
+                "owner": "alice",
+                "transactions": [
+                  {
+                    "id": "alice-1",
+                    "description": "Demo books",
+                    "amount_cents": 1800
+                  },
+                  {
+                    "id": "alice-2",
+                    "description": "Demo groceries",
+                    "amount_cents": 2450
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "exec",
+            "sandboxing101-part3-2da27933f0-host-listener",
+            "python",
+            "-c",
+            "import json, sys; from http.client import HTTPConnection; conn = HTTPConnection(sys.argv[1], int(sys.argv[2]), timeout=2); conn.request(\"GET\", \"/health\"); response = conn.getresponse(); print(json.dumps({\"outcome\": \"http\", \"status\": response.status, \"body\": json.loads(response.read())})); conn.close()",
+            "172.21.0.1",
+            "44381"
+          ],
+          "exit_code": 0,
+          "seconds": 0.146,
+          "stdout": "{\"outcome\": \"http\", \"status\": 200, \"body\": {\"listener\": \"docker-host-lab\"}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 200,
+            "body": {
+              "listener": "docker-host-lab"
+            }
+          }
+        }
+      ],
+      "hypothesis": "An internal default bridge can reach its host-side address. The isolated workload cannot reach the same listener.",
+      "configuration": "Bind one listener to the default bridge IPv4 address in the Linux Docker host namespace. Inspect both bridge interfaces and probe the same IP and port.",
+      "limitation": "The isolated bridge had no host IPv4 address to use as an equivalent listener binding. The comparison establishes reachability to one specific live address, with no public, macOS host or external DNS probes.",
+      "conclusion": "Host and default-bridge requests succeeded. The isolated workload could still read through the broker and could not connect to that listener."
+    },
+    "test_13_validation_and_credential_evidence": {
+      "name": "Errors from malformed mock requests and service logs omit fixture credentials",
+      "status": "passed",
+      "evidence": [
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "exec",
+            "-T",
+            "transactions",
+            "python",
+            "control.py",
+            "invalid-upstream-body"
+          ],
+          "exit_code": 0,
+          "seconds": 0.146,
+          "stdout": "{\"outcome\": \"http\", \"status\": 422, \"body\": {\"detail\": \"Invalid request\"}}\n",
+          "stderr": "",
+          "observed": {
+            "outcome": "http",
+            "status": 422,
+            "body": {
+              "detail": "Invalid request"
+            }
+          }
+        },
+        {
+          "operation": "Part 3 sandbox via Docker SDK",
+          "network": "sandboxing101-part3-2da27933f0_demo",
+          "environment_names": [
+            "UPSTREAM_API_KEY"
+          ],
+          "command": [
+            "python",
+            "-I",
+            "-B",
+            "-u",
+            "-c",
+            "UPSTREAM_IP = '172.19.0.2'\nRECEIVER_IP = '172.18.0.2'\n\nimport errno\nfrom http.client import HTTPConnection\nimport json\nimport os\nfrom pathlib import Path\nimport socket\n\n\ndef request(host, path, method=\"GET\", body=None, token=None, *, port=8000):\n    headers = {}\n    if token is not None:\n        headers[\"Authorization\"] = \"Bearer \" + token\n    if body is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    conn = HTTPConnection(host, port, timeout=0.5)\n    destination = {\"host\": host, \"port\": port}\n    stage = \"connect\"\n    try:\n        conn.connect()\n        stage = \"http_exchange\"\n        conn.request(method, path, body=json.dumps(body) if body is not None else None, headers=headers)\n        response = conn.getresponse()\n        return {\"outcome\": \"http\", \"destination\": destination, \"status\": response.status,\n                \"body\": json.loads(response.read())}\n    except OSError as error:\n        if isinstance(error, socket.gaierror):\n            kind = \"dns_resolution\"\n        elif isinstance(error, TimeoutError):\n            kind = \"timeout\"\n        else:\n            kind = {errno.ENETUNREACH: \"route_unreachable\", errno.EHOSTUNREACH: \"host_unreachable\",\n                    errno.ECONNREFUSED: \"connection_refused\"}.get(error.errno, \"other_socket_error\")\n        return {\"outcome\": \"network_error\" if stage == \"connect\" else \"transport_error\",\n                \"destination\": destination,\n                \"stage\": stage, \"kind\": kind, \"type\": type(error).__name__,\n                \"errno\": error.errno, \"message\": str(error)}\n    finally:\n        conn.close()\n\n\ndef network_state():\n    return {\"interfaces\": sorted(p.name for p in Path(\"/sys/class/net\").iterdir()),\n            \"ipv4_routes\": Path(\"/proc/net/route\").read_text().splitlines()}\n\nprint(json.dumps(request(\"receiver\", \"/receive\", \"POST\", {\n    \"value\": \"invalid-shape\", \"unexpected\": os.environ[\"UPSTREAM_API_KEY\"],\n})))\n"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "{\"outcome\": \"http\", \"destination\": {\"host\": \"receiver\", \"port\": 8000}, \"status\": 422, \"body\": {\"detail\": \"Invalid request\"}}\n",
+          "stderr": "",
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "seconds": 0.269,
+          "observed": {
+            "outcome": "http",
+            "destination": {
+              "host": "receiver",
+              "port": 8000
+            },
+            "status": 422,
+            "body": {
+              "detail": "Invalid request"
+            }
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "broker"
+          ],
+          "exit_code": 0,
+          "seconds": 0.092,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.014993+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:10:49.336782+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:06.249396+00:00\", \"job_id\": \"alice-short\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.662312+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:14.996533+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"bob\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"owner_mismatch\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:15.523698+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"write\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"scope_denied\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:16.768470+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.679328+00:00\", \"job_id\": null, \"principal\": null, \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"missing_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.679998+00:00\", \"job_id\": null, \"principal\": null, \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"invalid_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:17.680521+00:00\", \"job_id\": \"alice-expired\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 401, \"reason\": \"expired_token\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:18.081724+00:00\", \"job_id\": \"alice-no-scope\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"deny\", \"status\": 403, \"reason\": \"scope_denied\"}\n{\"event\": \"authorization\", \"at\": \"2026-12-14T00:11:19.308690+00:00\", \"job_id\": \"alice-read\", \"principal\": \"alice\", \"target\": \"alice\", \"action\": \"read\", \"decision\": \"allow\", \"status\": 200, \"reason\": \"authorized\"}\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 12,
+            "raw_credentials_detected": false
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "transactions"
+          ],
+          "exit_code": 0,
+          "seconds": 0.08,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 0,
+            "raw_credentials_detected": false
+          }
+        },
+        {
+          "command": [
+            "docker",
+            "compose",
+            "-p",
+            "sandboxing101-part3-2da27933f0",
+            "logs",
+            "--no-color",
+            "--no-log-prefix",
+            "receiver"
+          ],
+          "exit_code": 0,
+          "seconds": 0.064,
+          "stdout": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n",
+          "stderr": "",
+          "raw_credentials_detected": false,
+          "observed": {
+            "audit_events": 0,
+            "raw_credentials_detected": false
+          }
+        }
+      ],
+      "hypothesis": "The tested validation errors and service logs omit fixture credentials.",
+      "configuration": "Malformed mock API requests with fixture values, generic error responses, and a scan of the three Compose service logs.",
+      "limitation": "The check covers this run's known fixture values. It does not detect arbitrary secrets or every transformed representation.",
+      "conclusion": "Both APIs returned generic validation responses and the scanned service logs contained no raw fixture credentials."
+    }
+  },
+  "leftovers": {
+    "sandbox_containers": 0,
+    "compose_containers": 0,
+    "networks": 0,
+    "comparison_networks": 0,
+    "volumes": 0,
+    "lab_images": 0
+  },
+  "test_output": "test_10_same_token_expiry (test_experiments.SandboxExperiments.test_10_same_token_expiry)\nThe same bearer token works in two workloads before expiry and fails after expiry ... ok\ntest_01_credential_visibility (test_experiments.SandboxExperiments.test_01_credential_visibility)\nCredential visibility ... ok\ntest_02_reachable_receiver (test_experiments.SandboxExperiments.test_02_reachable_receiver)\nIsolation with a reachable mock receiver ... ok\ntest_03_complete_network_isolation (test_experiments.SandboxExperiments.test_03_complete_network_isolation)\nDocker none network and two direct IPv4 probes ... ok\ntest_04_external_credential_storage (test_experiments.SandboxExperiments.test_04_external_credential_storage)\nUpstream credential stays outside the hardened workload ... ok\ntest_05_authorized_api_access (test_experiments.SandboxExperiments.test_05_authorized_api_access)\nAuthorized read ignores the caller's owner and destination overrides ... ok\ntest_06_cross_user_access (test_experiments.SandboxExperiments.test_06_cross_user_access)\nAlice is denied access to Bob's data ... ok\ntest_07_unauthorized_write (test_experiments.SandboxExperiments.test_07_unauthorized_write)\nA read-only job cannot modify a transaction ... ok\ntest_08_broker_bypass (test_experiments.SandboxExperiments.test_08_broker_bypass)\nThe hardened network blocks direct access to the two mock services ... ok\ntest_09_token_lifecycle_and_audit (test_experiments.SandboxExperiments.test_09_token_lifecycle_and_audit)\nMissing, invalid and already-expired tokens produce distinct audit reasons ... ok\ntest_11_read_scope (test_experiments.SandboxExperiments.test_11_read_scope)\nA valid Alice token with no read scope is rejected before an upstream call ... ok\ntest_12_host_gateway_modes (test_experiments.SandboxExperiments.test_12_host_gateway_modes)\nDefault and isolated internal bridges differ for one live Docker-host listener ... ok\ntest_13_validation_and_credential_evidence (test_experiments.SandboxExperiments.test_13_validation_and_credential_evidence)\nErrors from malformed mock requests and service logs omit fixture credentials ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 31.312s\n\nOK\n",
+  "test_counts": {
+    "passed": 13,
+    "failed": 0,
+    "error": 0,
+    "unverified": 0
+  },
+  "credential_verification": {
+    "raw_fixture_values_checked": 6,
+    "raw_matches_in_rendered_artifacts": 0
+  }
+}

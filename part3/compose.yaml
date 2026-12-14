@@ -1,0 +1,51 @@
+x-service: &service
+  image: ${COMPOSE_PROJECT_NAME}-lab
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp]
+  environment:
+    PYTHONDONTWRITEBYTECODE: '1'
+    PYTHONUNBUFFERED: '1'
+  healthcheck:
+    test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=1).close()"]
+    interval: 1s
+    timeout: 2s
+    retries: 10
+
+services:
+  broker:
+    <<: *service
+    build: .
+    command: [python, -m, uvicorn, services:broker, --host, 0.0.0.0, --no-access-log]
+    environment:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+      LAB_UPSTREAM_KEY: ${LAB_UPSTREAM_KEY:-}
+      LAB_JOBS: ${LAB_JOBS:-}
+    networks: [workloads, upstream]
+  transactions:
+    <<: *service
+    command: [python, -m, uvicorn, services:upstream, --host, 0.0.0.0, --no-access-log]
+    environment:
+      PYTHONDONTWRITEBYTECODE: '1'
+      LAB_UPSTREAM_KEY: ${LAB_UPSTREAM_KEY:-}
+    networks: [upstream]
+  receiver:
+    <<: *service
+    command: [python, -m, uvicorn, services:receiver, --host, 0.0.0.0, --no-access-log]
+    environment:
+      PYTHONDONTWRITEBYTECODE: '1'
+      LAB_RECEIVER_DIGEST: ${LAB_RECEIVER_DIGEST:-}
+    networks: [demo]
+
+networks:
+  workloads:
+    internal: true
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  upstream:
+    internal: true
+  demo:
+    internal: true
